@@ -1,0 +1,21 @@
+# API keys and environment
+.env
+.env.*
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Test cache
+*.pkl
+skill_gap_result.json
+
+# Uploaded resumes
+*.pdf
+
+# IDE settings
+.vscode/

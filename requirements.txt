@@ -1,5 +1,7 @@
 streamlit
-openai
+google-genai
 pymupdf
 python-dotenv
 apify-client
+sentence-transformers
+scikit-learn

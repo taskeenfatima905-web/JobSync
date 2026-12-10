@@ -9,15 +9,32 @@ from urllib.parse import quote_plus
 from sklearn.metrics.pairwise import cosine_similarity
 
 load_dotenv()
+
+import streamlit as st
+
+def get_secret(key):
+    value = os.getenv(key)
+
+    if value:
+        return value
+
+    try:
+        return st.secrets[key]
+    except Exception:
+        return None
+
+
+OPENAI_API_KEY = get_secret("OPENAI_API_KEY")
+APIFY_API_KEY = get_secret("APIFY_API_KEY")
+
+if not OPENAI_API_KEY or not APIFY_API_KEY:
+    raise ValueError("Gemini or Apify API key is missing.")
+
 model = SentenceTransformer("all-MiniLM-L6-v2")
-
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
-
 
 client = genai.Client(api_key=OPENAI_API_KEY)
 
-apify_client = ApifyClient(os.getenv("APIFY_API_KEY"))
+apify_client = ApifyClient(APIFY_API_KEY)
 
 def extract_text_from_pdf(uploaded_file):
     """
